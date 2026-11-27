@@ -1,31 +1,28 @@
-# Décisions techniques (pour la soutenance)
+# Décisions techniques d'architecture (Green Bowl)
 
-| # | Décision | Raison |
+| # | Décision | Justification |
 |---|---|---|
-| 1 | **Nom « Green Bowl »** centralisé dans `index.html`, `app.html` et `home.component.ts` | Facile à renommer |
-| 2 | **Prix en `Numeric(8,3)` / `Decimal`** côté serveur, envoyés en nombres JSON (`PlainSerializer`) | Pas d'erreurs d'arrondi sur l'argent ; le dinar a 3 décimales ; Angular reçoit des `number` |
-| 3 | **Règles métier dans `app/services/`**, routeurs minces | Séparation des responsabilités, tests simples, explicable à l'oral |
-| 4 | **Erreurs métier = exceptions `AppError`** converties en JSON `{detail}` dans `main.py` | Codes HTTP cohérents (400, 404, 409) sans `HTTPException` dans les services |
-| 5 | **R2 (lignes, quantité 1–10) validée par Pydantic → 422** ; R1, R3, R4 par le service → 400 | Une structure invalide est une erreur de format (422) ; une règle métier violée est une erreur 400 |
-| 6 | **Heure « maintenant » injectable** dans `check_pickup_time(pickup, now)` | Tests déterministes de R3 sans dépendre de l'horloge |
-| 7 | **Heure de retrait sans fuseau = heure de Tunis** | Le champ `datetime-local` n'envoie pas de fuseau ; stockée en `timestamptz` |
-| 8 | **Téléphone normalisé** en 8 chiffres (préfixe +216 retiré) avant stockage | Données homogènes |
-| 9 | **Lignes d'une même salade fusionnées** (quantité totale ≤ 10) | Évite de contourner la limite de 10 |
-| 10 | **JWT (HS256) via `HTTPBearer`**, login en JSON | Simple ; bouton *Authorize* de Swagger ; pas de flux OAuth2 formulaire inutile |
-| 11 | **argon2-cffi** pour le hachage | Algorithme recommandé, API directe (pas de passlib) |
-| 12 | **Enums stockés en `VARCHAR`** (pas de type ENUM PostgreSQL) | Migrations Alembic plus simples |
-| 13 | **Swagger sur `/swagger`**, schéma OpenAPI sur `/api/openapi.json` | Imposé par l'énoncé ; chaque route a résumé, description, schémas et codes de réponse |
-| 14 | **Angular 22 standalone + Signals, zoneless** | Version stable actuelle ; état simple sans NgRx |
-| 15 | **État dans les services avec `signal`** (`SaladService`, `OrderService`, `CartService`, `ToastService`, `AuthService`) | Exigence « services + Signals » |
-| 16 | **Panier et jeton dans `localStorage`** (avec `try/catch`) | Persistance au rechargement |
-| 17 | **Confirmation via l'état de navigation du routeur** | Imposé ; si la page est rechargée, retour au menu (documenté sur la page) |
-| 18 | **`pickupTime` utilise l'heure du navigateur** | Confort uniquement ; le serveur reste l'autorité (Africa/Tunis) |
-| 19 | **Intercepteurs fonctionnels** : jeton ; erreurs (401 → déconnexion, 400/409/422 → message, autres → notification) | Bonus de l'énoncé |
-| 20 | **SCSS maison**, variables CSS, pas de bibliothèque d'UI | Imposé ; légèreté |
-| 21 | **Illustrations SVG par défaut** (`public/salads/bowl-N.svg`) ; `image_url` prioritaire | Aucune URL de photo inventée |
-| 22 | **Inlining des polices désactivé au build** (`optimization.fonts=false`) | Le build ne doit pas dépendre d'Internet ; la police est chargée par le navigateur avec repli `system-ui` |
-| 23 | **Valeurs par défaut dans `docker-compose.yml`** (`${VAR:-défaut}`) | `docker compose up --build` fonctionne sans `.env` ; aucun vrai secret dans le dépôt |
-| 24 | **Backend publié sur 5000** (Swagger) ; **base non publiée** | Imposé |
-| 25 | **Tests backend sur SQLite en mémoire** | Rapides, sans service externe ; la logique ne dépend pas de PostgreSQL |
-| 26 | **Pas de fonctionnalités hors cahier des charges** (pas de comptes clients, paiement, statistiques) | Simplicité |
-| 27 | **Texte orange foncé (`--or-text`)** pour prix et erreurs | Contraste suffisant sur fond clair ; l'orange `#f2683c` reste pour les badges et fonds |
+| 1 | **Nom « Green Bowl »** centralisé dans `index.html`, `app.html` et `home.component.ts` | Facilite la maintenance et la cohérence visuelle |
+| 2 | **Prix en `Numeric(8,3)` / `Decimal`** côté serveur, sérialisés en `number` JSON (`PlainSerializer`) | Évite les erreurs d'arrondi financier tout en respectant les 3 décimales du dinar tunisien (TND) |
+| 3 | **Logique métier isolée dans `app/services/`**, routeurs légers | Séparation stricte des responsabilités et tests unitaires simplifiés |
+| 4 | **Exceptions métier `AppError`** converties en JSON `{detail}` dans `main.py` | Codes HTTP cohérents (400, 404, 409) sans coupler les services à `HTTPException` |
+| 5 | **Validation à deux niveaux** : structure par Pydantic (422) et règles métier R1–R4 par les services (400) | Distinction claire entre une erreur de format de requête et une contrainte métier |
+| 6 | **Heure courante injectable** dans `check_pickup_time(pickup, now)` | Permet des tests unitaires déterministes sans dépendre de l'horloge système |
+| 7 | **Gestion du fuseau horaire `Africa/Tunis`** | Conversion des horaires locaux du formulaire `datetime-local` en `timestamptz` côté base |
+| 8 | **Normalisation des numéros tunisiens** en 8 chiffres (suppression du préfixe `+216`) | Garantit un format homogène en base de données |
+| 9 | **Fusion des lignes identiques dans une commande** (plafond total à 10 unités) | Empêche le contournement de la limite maximale par article |
+| 10 | **Authentification JWT (HS256) via `HTTPBearer`** | Intégration native avec le bouton *Authorize* de Swagger UI |
+| 11 | **Hachage des mots de passe avec `argon2-cffi`** | Standard cryptographique recommandé pour la sécurité des comptes administrateurs |
+| 12 | **Statuts stockés en `VARCHAR`** | Simplifie l'évolution des migrations Alembic sur PostgreSQL |
+| 13 | **Swagger UI exposé sur `/swagger`** et schéma sur `/api/openapi.json` | Conformité avec le cahier des charges et documentation complète de chaque endpoint |
+| 14 | **Angular 22 Standalone + Signals** | Architecture moderne et performante sans la complexité de NgRx |
+| 15 | **Gestion d'état réactive dans les services avec `signal()` et `computed()`** | Synchronisation automatique de l'interface (panier, connexion, notifications) |
+| 16 | **Persistance du panier et du jeton dans `localStorage`** (protégée par `try/catch`) | Conserve la session et le panier en cas d'actualisation de la page |
+| 17 | **Transmission de la confirmation via l'état de navigation du routeur (`state`)** | Évite d'exposer les détails de la commande dans l'URL |
+| 18 | **Double validation des horaires** (`pickupTime` côté client, `Africa/Tunis` côté serveur) | Retour visuel immédiat pour l'utilisateur tout en gardant le serveur comme autorité |
+| 19 | **Intercepteurs fonctionnels (`authInterceptor` et `errorInterceptor`)** | Injection automatique du jeton Bearer et gestion centralisée des erreurs HTTP (401, 400, 409, 422) |
+| 20 | **Feuilles de style SCSS modulaires avec variables CSS** | Design léger, responsive et sans dépendance externe lourde |
+| 21 | **Illustrations SVG locales par défaut** (`public/salads/bowl-N.svg`) | Garantit un affichage rapide et fiable même hors ligne |
+| 22 | **Configuration Docker avec valeurs par défaut** (`${VAR:-défaut}` dans `docker-compose.yml`) | Permet de démarrer immédiatement avec `docker compose up --build` sans exposer de secrets |
+| 23 | **Architecture multi-conteneurs** (Frontend Nginx sur `4200`, API sur `5000`, PostgreSQL interne) | Isolation des services et sécurité de la base de données non exposée publiquement |
+| 24 | **Tests automatisés rapides** (Vitest côté Angular, SQLite en mémoire avec Pytest côté FastAPI) | Exécution rapide des 68 tests unitaires et d'intégration |

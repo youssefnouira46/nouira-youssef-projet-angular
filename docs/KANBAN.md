@@ -1,35 +1,43 @@
-# Issues Kanban suggérées (une par tâche)
+# Suivi du projet – Green Bowl (GitHub Projects)
 
-## Backend
-1. Modèles SQLAlchemy et migration Alembic initiale
-2. Schémas Pydantic (salades, commandes, authentification)
-3. Authentification JWT (`/auth/login`, `/auth/me`) et hachage argon2
-4. CRUD des salades + règle R7
-5. Création de commande : règles R1 à R5
-6. Gestion des statuts (R6), liste, détail et suppression des commandes
-7. Documentation Swagger (résumés, descriptions, codes de réponse)
-8. Script de seed idempotent
-9. Tests pytest des règles métier et des droits d'accès
-10. Dockerfile du backend
+Organisation du tableau Kanban sur GitHub (`Suivi du projet - Green Bowl`) avec les 5 colonnes :
+`📌 Backlog` | `📝 À faire` | `🔄 En cours` | `👀 En revue` | `✅ Terminé`
 
-## Frontend
-11. Initialisation Angular, routes paresseuses, styles globaux (variables CSS)
-12. Modèles et services (`SaladService`, `OrderService`, `AuthService`, `ToastService`)
-13. `CartService` (Signals + localStorage)
-14. Pipes `tnd` et `statusLabel`
-15. Validateurs `tunisianPhone` et `pickupTime`
-16. Composants partagés (salad-card, category-chips, quantity-stepper, status-badge, confirm-dialog, toast, empty-state)
-17. Page d'accueil
-18. Menu (filtres, recherche) et détail avec paramètre de route
-19. Tiroir de panier, page panier et formulaire de commande, confirmation
-20. Guard et intercepteurs (jeton, erreurs)
-21. Admin : connexion, liste et formulaire des salades
-22. Admin : commandes (filtre, changement de statut, suppression)
-23. Tests unitaires (service, composant, pipe, validateurs, guard)
-24. Dockerfile multi-étapes et `nginx.conf`
+## Liste des Issues et sous-tâches réalisées
 
-## Livrables
-25. `docker-compose.yml`, `.env.example`, `.dockerignore`
-26. README, capture `docs/swagger.png`, section Sources
-27. Rapport (`rapport/`) et présentation (`presentation/`)
-28. Vérification finale (`docs/CHECKLIST.md`) et poussée sur GitHub
+### 1. Cahier des charges (`✅ Terminé`)
+- [x] Analyse des besoins fonctionnels (parcours client sans compte, espace administrateur sécurisé)
+- [x] Définition des règles métier (R1 à R7 : disponibilité, quantité max 10, créneaux de retrait 11h–21h, cycle de vie des statuts)
+
+### 2. Maquettes (`✅ Terminé`)
+- [x] Conception de l'identité visuelle (palette verte/orange, typographie Outfit, responsive mobile/desktop)
+- [x] Structuration des écrans : Accueil, Menu filtrable, Tiroir panier, Validation commande, Administration
+
+### 3. Conception (`✅ Terminé`)
+- [x] Modélisation de la base de données (entités `Salad`, `Order`, `OrderLine`, `AdminUser`)
+- [x] Définition des contrats d'interface REST (schémas Pydantic et interfaces TypeScript)
+- [x] Architecture modulaire Angular Standalone (`core/`, `features/`, `shared/`)
+
+### 4. Développement Backend (`✅ Terminé`)
+- [x] Configuration FastAPI, SQLAlchemy et migrations initiales Alembic
+- [x] Authentification JWT (`/auth/login`, `/auth/me`) et hachage Argon2
+- [x] CRUD complet des salades et gestion des commandes (règles R1 à R7)
+- [x] Script d'initialisation idempotent (`seed.py`) et documentation Swagger UI (`/swagger`)
+
+### 5. Développement Frontend (`✅ Terminé`)
+- [x] Services Singletons et gestion d'état réactive par Signals (`CartService`, `AuthService`, `SaladService`, `OrderService`, `ToastService`)
+- [x] Composants réutilisables (`salad-card`, `quantity-stepper`, `category-chips`, `status-badge`, `confirm-dialog`, `empty-state`)
+- [x] Pipes personnalisés (`tnd`, `statusLabel`) et validateurs sur mesure (`tunisianPhone`, `pickupTime`)
+- [x] Routage en Lazy Loading, `authGuard` et intercepteurs HTTP (`authInterceptor`, `errorInterceptor`)
+
+### 6. Tests unitaires (`✅ Terminé`)
+- [x] Tests Angular avec Vitest : `CartService`, `SaladCardComponent`, Pipes, Validateurs et `authGuard` (33 tests)
+- [x] Tests API FastAPI avec Pytest : authentification, CRUD salades et règles métier commandes (35 tests)
+
+### 7. Conteneurisation Docker (`✅ Terminé`)
+- [x] Dockerfile multi-étapes Angular (build Node.js puis serveur Nginx avec reverse-proxy)
+- [x] Dockerfile Backend FastAPI et orchestration complète via `docker-compose.yml` avec PostgreSQL 16
+
+### 8. Rapport et Soutenance (`🔄 En cours`)
+- [x] Rédaction du `README.md` et capture d'écran Swagger UI (`docs/swagger.png`)
+- [ ] Finalisation du rapport PDF (`rapport/`) et du support de présentation (`presentation/`)
