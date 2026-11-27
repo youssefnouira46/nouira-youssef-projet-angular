@@ -112,5 +112,5 @@ export class OrdersAdminComponent implements OnInit {
   remove(o: Order): void {
     this.toDelete.set(null);
     this.service.delete(o.id).subscribe({ next: () => this.toast.show(`Commande n° ${o.id} supprimée`), error: () => undefined });
-  }6
+  }
 }
