@@ -1,0 +1,86 @@
+/* Green Bowl – styles globaux (SCSS maison, variables CSS). Les couleurs vives sont limitées à la palette ci-dessous. */
+:root {
+  --bg: #f7f6ef;
+  --card: #ffffff;
+  --tx: #16261c;
+  --mu: #5d7064;
+  --ln: #e3e6da;
+  --ac: #2e9e5b;
+  --ac2: #1f7a44;
+  --or: #f2683c;
+  --or-text: #c4421a; /* orange plus foncé pour le texte (contraste) */
+  --lime: #e7f3d4;
+  --glass: #f7f6efd9;
+  --radius: 24px;
+  --shadow: 0 2px 0 var(--ln);
+  --shadow-up: 0 22px 44px #1f7a441f;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--tx);
+  font: 16px/1.55 Outfit, system-ui, 'Segoe UI', Arial, sans-serif;
+}
+
+h1, h2, h3 { margin: 0; font-weight: 800; letter-spacing: -0.02em; }
+a { color: var(--ac2); }
+img { max-width: 100%; }
+
+:focus-visible { outline: 3px solid var(--ac); outline-offset: 2px; }
+
+/* ---------- Boutons ---------- */
+button { font: inherit; cursor: pointer; border: 0; background: transparent; color: var(--tx); padding: 9px 16px; border-radius: 99px; transition: 0.2s; }
+.btn { display: inline-block; background: var(--ac); color: #fff; font-weight: 600; padding: 12px 24px; text-decoration: none; text-align: center;
+  &:hover:not(:disabled) { background: var(--ac2); transform: translateY(-2px); }
+  &:disabled { opacity: 0.35; cursor: default; }
+  &.sm { padding: 7px 16px; font-size: 14px; }
+  &.outline { background: transparent; color: var(--tx); border: 1px solid var(--ln); &:hover:not(:disabled) { background: var(--lime); } }
+  &.danger { background: var(--or); &:hover:not(:disabled) { background: #d9552b; } }
+}
+
+/* ---------- Mise en page ---------- */
+.container { max-width: 1120px; margin: auto; padding: 12px 22px 70px; animation: appear 0.4s; }
+@keyframes appear { from { opacity: 0; transform: translateY(10px); } }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.row.between { justify-content: space-between; flex-wrap: nowrap; }
+.row.end { justify-content: flex-end; margin-top: 22px; }
+.grid { display: grid; gap: 22px; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+.mu { color: var(--mu); }
+.page-title { font-size: clamp(28px, 4vw, 40px); margin: 28px 0 6px; }
+
+/* ---------- Cartes, pastilles, prix ---------- */
+.card { background: var(--card); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); transition: 0.3s;
+  &.hoverable:hover { transform: translateY(-7px); box-shadow: var(--shadow-up); } }
+.pad { padding: 18px 20px 20px; }
+.tag { font-size: 12px; font-weight: 600; padding: 3px 11px; border-radius: 99px; background: var(--lime); color: var(--ac2); }
+.price { font-size: 21px; font-weight: 800; color: var(--or-text); }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 28px 0 18px; align-items: center; }
+.chip { background: var(--card); border: 1px solid var(--ln); &:hover { background: var(--lime); } &.on { background: var(--ac); border-color: var(--ac); color: #fff; font-weight: 600; } }
+
+/* ---------- Formulaires ---------- */
+input, select, textarea { font: inherit; padding: 11px 14px; border-radius: 14px; border: 1px solid var(--ln); background: var(--card); color: var(--tx); width: 100%;
+  &.invalid { border-color: var(--or); } }
+label { display: block; font-size: 13px; color: var(--mu); margin: 14px 0 5px; font-weight: 600; }
+.error { color: var(--or-text); font-size: 13px; margin: 4px 0 0; }
+.check { display: flex; align-items: center; gap: 10px; margin-top: 16px; color: var(--tx); font-size: 15px; input { width: auto; } }
+
+/* ---------- Tableaux ---------- */
+.table-wrap { overflow-x: auto; background: var(--card); border-radius: var(--radius); padding: 8px 12px; box-shadow: var(--shadow); }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 12px; border-bottom: 1px solid var(--ln); vertical-align: middle; }
+tr:last-child td { border-bottom: 0; }
+th { font-size: 12px; color: var(--mu); text-transform: uppercase; letter-spacing: 0.06em; white-space: nowrap; }
+
+/* ---------- Fenêtres modales, notifications, squelettes ---------- */
+.overlay { position: fixed; inset: 0; background: #0a1a1099; backdrop-filter: blur(5px); z-index: 50; display: grid; place-items: center; padding: 16px; animation: appear 0.2s; }
+.modal { background: var(--card); border-radius: 28px; padding: 28px; width: min(460px, 100%); max-height: 92vh; overflow: auto; }
+.toasts { position: fixed; left: 50%; transform: translateX(-50%); bottom: 20px; display: grid; gap: 8px; z-index: 60; width: min(92vw, 460px); }
+.toast { background: var(--tx); color: var(--bg); padding: 12px 22px; border-radius: 99px; animation: appear 0.25s; text-align: center; cursor: pointer; &.error { background: #7a2b12; color: #fff; } }
+.skeleton { background: linear-gradient(90deg, #ecefe3 25%, #f6f8ef 50%, #ecefe3 75%); background-size: 200% 100%; animation: shimmer 1.3s infinite; border-radius: var(--radius); height: 330px; }
+@keyframes shimmer { to { background-position: -200% 0; } }
+.empty { text-align: center; padding: 50px 20px; color: var(--mu); h3 { color: var(--tx); margin: 14px 0 4px; } }
+
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

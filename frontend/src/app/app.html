@@ -1,0 +1,39 @@
+<header class="site-header">
+  <div class="bar">
+    <a routerLink="/" class="logo" aria-label="Green Bowl, accueil">Green<i>Bowl</i></a>
+    <nav class="row" aria-label="Navigation principale">
+      @if (auth.isLoggedIn()) {
+        <a class="nav" routerLink="/admin/salades" routerLinkActive="on">Salades</a>
+        <a class="nav" routerLink="/admin/commandes" routerLinkActive="on">Commandes</a>
+        <button type="button" class="btn outline sm" (click)="auth.logout()">Déconnexion</button>
+      } @else {
+        <a class="nav" routerLink="/" routerLinkActive="on" [routerLinkActiveOptions]="{ exact: true }">Accueil</a>
+        <a class="nav" routerLink="/menu" routerLinkActive="on">Menu</a>
+      }
+      <button type="button" class="cart-btn" (click)="cart.drawerOpen.set(true)" [attr.aria-label]="'Ouvrir le panier, ' + cart.count() + ' article(s)'">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 6h15l-1.5 9h-12z" /><path d="M6 6 5 3H2" /><circle cx="9" cy="20" r="1.5" /><circle cx="18" cy="20" r="1.5" />
+        </svg>
+        @if (cart.count() > 0) {
+          <span class="count">{{ cart.count() }}</span>
+        }
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <router-outlet />
+</main>
+
+<footer class="foot">
+  Green Bowl est un restaurant de bar a salade. Paiement sur place.
+  @if (!auth.isLoggedIn()) {
+    <a routerLink="/admin/login">Espace administrateur</a>
+  }
+</footer>
+
+@if (cart.drawerOpen()) {
+  <app-cart-drawer />
+}
+<app-toast />

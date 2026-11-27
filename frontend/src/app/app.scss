@@ -1,0 +1,8 @@
+.site-header { position: sticky; top: 0; z-index: 11; background: var(--glass); backdrop-filter: blur(14px); }
+.bar { max-width: 1120px; margin: auto; padding: 14px 22px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; justify-content: space-between; }
+.logo { font-weight: 800; font-size: 23px; letter-spacing: -0.03em; color: var(--tx); text-decoration: none; i { color: var(--ac); font-style: normal; } }
+.nav { color: var(--tx); text-decoration: none; padding: 9px 16px; border-radius: 99px; transition: 0.2s; &:hover { background: var(--lime); } &.on { background: var(--tx); color: var(--bg); } }
+.cart-btn { position: relative; background: var(--lime); width: 44px; height: 44px; padding: 0; display: grid; place-items: center; &:hover { background: #d8eab9; } }
+.count { position: absolute; top: -4px; right: -4px; background: var(--or); color: #fff; font-size: 11px; font-weight: 700; border-radius: 99px; min-width: 19px; height: 19px; display: grid; place-items: center; padding: 0 4px; }
+main { min-height: 70vh; }
+.foot { text-align: center; font-size: 13px; color: var(--mu); padding: 20px 22px 40px; a { margin-left: 8px; } }

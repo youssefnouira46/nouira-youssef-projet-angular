@@ -1,0 +1,39 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-greenbowl}
+      POSTGRES_USER: ${POSTGRES_USER:-greenbowl}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me-db}
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    # La base n'est pas publiée sur l'hôte : seul le backend y accède.
+
+  backend:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-greenbowl}:${POSTGRES_PASSWORD:-change-me-db}@db:5432/${POSTGRES_DB:-greenbowl}
+      JWT_SECRET: ${JWT_SECRET:-change-me-long-random-string}
+      OPEN_HOUR: ${OPEN_HOUR:-11}
+      CLOSE_HOUR: ${CLOSE_HOUR:-21}
+      MIN_LEAD_MINUTES: ${MIN_LEAD_MINUTES:-20}
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "5000:5000"   # Swagger : http://localhost:5000/swagger
+
+  frontend:
+    build: ./frontend
+    depends_on:
+      - backend
+    ports:
+      - "4200:80"     # Application : http://localhost:4200
+
+volumes:
+  db_data:

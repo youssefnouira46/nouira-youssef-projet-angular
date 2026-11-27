@@ -1,0 +1,10 @@
+.git
+**/node_modules
+**/dist
+**/.angular
+**/__pycache__
+**/.pytest_cache
+.env
+docs
+rapport
+presentation
